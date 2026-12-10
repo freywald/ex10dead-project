@@ -8,6 +8,8 @@ function local_exit_failsafe() { __exit_failsafe; exit 1; }
 
 # script task start
 
+# 11 = bootstrap script was replaced; restart the whole sequence so the new on-disk copy is sourced exactly once.
+EXIT_BOOTSTRAP_RESTART=11
 update=false
 
 function __repeat() {
@@ -108,7 +110,10 @@ function initialize_project() {
 	__enable_error_handler || exit 1
 
 	bootstrap_inject_package "$shell_discouraged_mispackager_url" "$installation_root/core-package/" --sha256="$shell_discouraged_mispackager_sha256" || exit 1
-	source -- "$__shell_discouraged_mispackager_package_path/bin/bootstrap_inject_package"
+
+	if ! $_shell_discouraged_mispackager_package_skipped; then
+		exit "$EXIT_BOOTSTRAP_RESTART"
+	fi
 
 	printf "sha256 verified for %s\n" "./$__shell_discouraged_mispackager_package_path/bin/install-discouraged-packages"
 
