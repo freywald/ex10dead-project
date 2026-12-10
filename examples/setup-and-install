@@ -10,7 +10,7 @@
 EXIT_BOOTSTRAP_RESTART=11
 
 while true; do
-	setup-and-install_script
+	setup-and-install_script "$@"
 	status=$?
 
 	if (( status == EXIT_BOOTSTRAP_RESTART )); then
