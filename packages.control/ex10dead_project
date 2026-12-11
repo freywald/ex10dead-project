@@ -1,13 +1,13 @@
 #!/bin/bash
 
 function ex10dead_project_setup() {
-	echo "setting up ex10dead_project"
+	echo "setting up ex10dead_project (meta-package)"
 
 	cd "$__ex10dead_project_package_path/"
 
 	echo "$PWD/"
 
-	echo "setting up ex10dead_project"
+	echo "setting up ex10dead_project (meta-package)"
 }
 
 register_handler "ex10dead_project" "ex10dead_project_setup"

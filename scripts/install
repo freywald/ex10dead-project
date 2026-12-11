@@ -65,7 +65,7 @@ function initialize_project() {
 
 	set -- "${arguments[@]}"
 
-	project_file_configuration="$installation_root/core-package/ex10dead_project/scripts/install.configuration"
+	project_file_configuration="$installation_root/core/ex10dead_project/scripts/install.configuration"
 
 	if [[ ! -f "$project_file_configuration" || ! -s "$project_file_configuration" ]]; then
 		curl --fail --location --retry 3 --retry-delay 2 --output "$project_file_configuration" -- "$ex10dead_project_install_url.configuration" || exit 1
@@ -78,7 +78,7 @@ function initialize_project() {
 	touch -- "$installation_root/FLAG_IS_MISPACKAGED" || exit 1
 	cp -- "Installer/packages.sources" "$installation_root/packages.sources" || exit 1
 
-	bootstrap_inject_file="$installation_root/core-package/shell_discouraged_mispackager/bin/bootstrap_inject_package"
+	bootstrap_inject_file="$installation_root/core/shell_discouraged_mispackager/bin/bootstrap_inject_package"
 	mkdir --parents -- "$(dirname -- "$bootstrap_inject_file")" || exit 1
 
 	if $update && [[ -f "$bootstrap_inject_file" ]]; then
@@ -100,9 +100,9 @@ function initialize_project() {
 
 	source -- "$bootstrap_inject_file" || exit 1
 
-    bootstrap_inject_package "$ex10dead_project_url" "$installation_root/core-package/" --sha256="$ex10dead_project_sha256" || exit 1
+    bootstrap_inject_package "$ex10dead_project_url" "$installation_root/core/" --sha256="$ex10dead_project_sha256" || exit 1
 
-	bootstrap_inject_package "$ex10dead_common_library_url" "$installation_root/core-package/" --sha256="$ex10dead_common_library_sha256" || exit 1
+	bootstrap_inject_package "$ex10dead_common_library_url" "$installation_root/core/" --sha256="$ex10dead_common_library_sha256" || exit 1
 
 	printf "sha256 verified for %s\n" "$__ex10dead_common_library_package_path/library/common"
 	source -- "$__ex10dead_common_library_package_path/library/common" || exit 1
@@ -110,7 +110,7 @@ function initialize_project() {
 	__set_script_path "$script_path_level" || exit 1
 	__enable_error_handler || exit 1
 
-	bootstrap_inject_package "$shell_discouraged_mispackager_url" "$installation_root/core-package/" --sha256="$shell_discouraged_mispackager_sha256" || exit 1
+	bootstrap_inject_package "$shell_discouraged_mispackager_url" "$installation_root/core/" --sha256="$shell_discouraged_mispackager_sha256" || exit 1
 
 	if ! $_shell_discouraged_mispackager_package_skipped; then
 		exit "$EXIT_BOOTSTRAP_RESTART"
