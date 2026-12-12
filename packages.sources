@@ -2,10 +2,6 @@
 # _type=package
 https://github.com/freywald/ex10dead-common-library
 
-# name=desynchronizer
-# _type=package
-https://github.com/freywald/desynchronizer
-
 # name=shell_discouraged_mispackager
 # _type=package
 https://github.com/freywald/shell-discouraged-mispackager
