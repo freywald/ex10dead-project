@@ -113,7 +113,7 @@ function initialize_project() {
 	bootstrap_inject_package "$shell_discouraged_mispackager_url" "$installation_root/core/" --sha256="$shell_discouraged_mispackager_sha256" || exit 1
 
 	if ! $_shell_discouraged_mispackager_package_skipped; then
-		exit "$EXIT_BOOTSTRAP_RESTART"
+		return "$EXIT_BOOTSTRAP_RESTART"
 	fi
 
 	printf "sha256 verified for %s\n" "./$__shell_discouraged_mispackager_package_path/bin/install-discouraged-packages"
