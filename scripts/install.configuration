@@ -4,7 +4,7 @@
 
 bootstrap_inject_file_sha256="bd9e5579bc6ca997eb4c1a5b240a9a5dfd30d939bbb2041394ba41b8231d3e61"
 ex10dead_project_sha256=""
-ex10dead_common_library_sha256="a69aec3c6c3eb44ed16e199c4550efc6550d943b299a3dea18637929a5ae9b17"
+ex10dead_common_library_sha256="8f59bae35cf9bc681745947cd9d7fac4f1951724c3b81896b1f0208ef1440ca3"
 shell_discouraged_mispackager_sha256="a0f865ebf8cf757a5ae39d5747e91a681124d58e323a10c5f4b45e768e5a4e3a"
 
 ex10dead_project_url="https://github.com/freywald/ex10dead-project"
